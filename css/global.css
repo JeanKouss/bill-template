@@ -1,0 +1,22 @@
+/* global.css */
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+    --secondary: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f3f4f6;
+    --bg-tertiary: #e5e7eb;
+    --border: #d1d5db;
+    --shadow: rgba(0, 0, 0, 0.1);
+}
+
+body {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    padding-bottom: 70px;
+    min-height: 100vh;
+}

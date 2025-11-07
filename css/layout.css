@@ -1,0 +1,28 @@
+/* layout.css */
+.app-container {
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--bg-primary);
+    min-height: 100vh;
+    position: relative;
+}
+
+.page {
+    display: none;
+    padding: 16px;
+    padding-bottom: 80px;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-header {
+    margin-bottom: 20px;
+}
+
+.page-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+}

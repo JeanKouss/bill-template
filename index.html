@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS - Point de Vente</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/selling.css">
+    <link rel="stylesheet" href="css/stats.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Selling Page -->
+        <div id="selling-page" class="page active">
+            <div class="page-header">
+                <h1 class="page-title">Point de Vente</h1>
+            </div>
+
+            <div class="categories">
+                <button class="category-card" onclick="app.filterByCategory('clothing')">
+                    <div class="category-icon"></div>
+                    <div class="category-info">
+                        <h3>Vêtements</h3>
+                        <p>12 articles</p>
+                    </div>
+                </button>
+                <button class="category-card" onclick="app.filterByCategory('electronics')">
+                    <div class="category-icon"></div>
+                    <div class="category-info">
+                        <h3>Électronique</h3>
+                        <p>8 articles</p>
+                    </div>
+                </button>
+            </div>
+
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be rendered here -->
+            </div>
+
+            <div class="cart-summary" id="cart-summary" style="display: none;">
+                <div class="cart-info">
+                    <div class="cart-items"><span id="cart-count">0</span> article(s)</div>
+                    <div class="cart-total"><span id="cart-total">0</span> XOF</div>
+                </div>
+                <button class="cart-btn" onclick="app.openCheckout()">Valider</button>
+            </div>
+        </div>
+
+        <!-- Products Management Page -->
+        <div id="products-page" class="page">
+            <div class="page-header">
+                <h1 class="page-title">Produits</h1>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="Rechercher un produit..." id="search-input" oninput="app.searchProducts(this.value)">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="app.openAddProduct()">
+                    <span>➕</span>
+                    <span>Ajouter</span>
+                </button>
+                <button class="btn btn-secondary">
+                    <span>📁</span>
+                    <span>Catégories</span>
+                </button>
+            </div>
+
+            <div class="product-list" id="product-list">
+                <!-- Product items will be rendered here -->
+            </div>
+        </div>
+
+        <!-- Statistics Page -->
+        <div id="stats-page" class="page">
+            <div class="page-header">
+                <h1 class="page-title">Statistiques</h1>
+            </div>
+
+            <div class="stats-header">
+                <div class="stats-period">Aujourd'hui</div>
+                <div class="stats-revenue">45,000 XOF</div>
+                <div class="stats-change">↑ 12% vs hier</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Ventes</div>
+                    <div class="stat-value">23</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Clients</div>
+                    <div class="stat-value">18</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Ticket Moyen</div>
+                    <div class="stat-value">1,957</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Produits</div>
+                    <div class="stat-value">145</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Ventes de la semaine</div>
+                <div class="chart">Graphique à venir</div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Top produits</div>
+                <div class="chart">Graphique à venir</div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="app.switchPage('selling')">
+                <span class="nav-icon">🛒</span>
+                <span class="nav-label">Vente</span>
+            </button>
+            <button class="nav-item" onclick="app.switchPage('products')">
+                <span class="nav-icon">📦</span>
+                <span class="nav-label">Produits</span>
+            </button>
+            <button class="nav-item" onclick="app.switchPage('stats')">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Stats</span>
+            </button>
+        </nav>
+
+        <!-- Checkout Modal -->
+        <div id="checkout-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">Panier</h2>
+                    <button class="close-btn" onclick="app.closeCheckout()">✕</button>
+                </div>
+                
+                <div class="cart-items-list" id="cart-items-list">
+                    <!-- Cart items will be rendered here -->
+                </div>
+
+                <div class="cart-total-section">
+                    <div class="cart-total-row">
+                        <span>Total</span>
+                        <span id="modal-total">0 XOF</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; margin-top: 16px;" onclick="app.completeOrder()">
+                    Valider et Imprimer
+                </button>
+            </div>
+        </div>
+
+        <!-- Add/Edit Product Modal -->
+        <div id="product-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="product-modal-title">Ajouter un produit</h2>
+                    <button class="close-btn" onclick="app.closeProductModal()">✕</button>
+                </div>
+                
+                <form id="product-form" onsubmit="app.saveProduct(event)">
+                    <div class="form-group">
+                        <label class="form-label">Nom du produit</label>
+                        <input type="text" class="form-input" id="product-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Catégorie</label>
+                        <select class="form-input" id="product-category" required>
+                            <option value="">Sélectionner...</option>
+                            <option value="clothing">Vêtements</option>
+                            <option value="electronics">Électronique</option>
+                            <option value="food">Alimentation</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Prix (XOF)</label>
+                        <input type="number" class="form-input" id="product-price" required min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Stock</label>
+                        <input type="number" class="form-input" id="product-stock" required min="0">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 16px;">
+                        Enregistrer
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>
